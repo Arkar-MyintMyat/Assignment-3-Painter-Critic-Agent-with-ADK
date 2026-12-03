@@ -15,6 +15,7 @@ For this assignment I built a small multi-agent system with Google ADK (version 
 | `requirements.txt` | Pinned package versions |
 | `.env.example` | Template for the API key |
 | `output/` | My final run: `round_001.png` ... `round_029.png`, `final.png`, `progression.png`, `conversation_log.md` (the full conversation) and `console_output.txt` (the terminal output) |
+| `docs/comparison.png` | Rounds 1, 3, 13 and 25 of the final run next to each other (used below in the README) |
 | `runs/run1_original_tools/`, `runs/run2/` | Two earlier full runs. I kept them because I discuss them in the observations |
 
 ## How to run it
@@ -176,6 +177,17 @@ I did three full runs and changed the code a bit after each one. All runs are in
 | 2 | `runs/run2/` | Added `erase_region` and `pick_color` | 30 | Critic called `exit_loop` at 9/10 | 6-9 |
 | 3 | `output/` (final) | Fixed a colour parsing bug | 29 | Critic called `exit_loop` at 8/10 | 6-9 |
 
+### Improvement across rounds (final run)
+
+![Rounds 1, 3, 13 and 25 of the final run](docs/comparison.png)
+
+I picked four rounds from the final run to show how the picture changed. (`progression.png` in `output/` has every round.)
+
+- **Round 1 (6/10):** The Painter drew the whole scene in the first round, but the sun floats in front of the sea, its "reflection" is a solid orange rectangle, and the cliff is a flat grey slab.
+- **Round 3 (7/10):** In its first review the Critic asked the Painter to erase the rectangle, redraw the reflection as horizontal stripes and add rocks to the cliff. All three changes are in round 3, and the sun now sits half-sunk in the sea like the prompt says.
+- **Round 13 (8/10):** The lighthouse now stands on the cliff and has a dark lantern room. The beam is a fan of three rays, and there are white wave highlights on the sea. But an orange line has appeared along the horizon, and there is a blue patch on the cliff.
+- **Round 25 (9/10):** The orange line and the blue patch are gone, and the seagulls are now white so they stand out against the dark sky. Not everything got better though: the beam turned into one big yellow wedge, and there is a red block at the bottom of the lighthouse (both discussed under run 3 below).
+
 ### Run 1
 
 The beginning went well. In round 1 the Painter already drew the whole scene, and around rounds 10-14 the picture had all the parts and got 7/10. But the score dropped badly twice (3/10 in round 5 and 2/10 in round 17). Both times the reason was the same. When the Critic asked the Painter to move or remove something, the Painter tried to "erase" it by painting a flat purple rectangle over it. The sky is a gradient, so this left big ugly blocks in the sky. In round 20 it even covered the cliff, and the lighthouse ended up standing in the sea.
@@ -222,7 +234,3 @@ Compared with run 2, run 3 ended a round earlier and was 5 minutes faster. Its b
 - The coordinate grid made a big difference. Both agents could talk about positions in the same numbers, so the Painter could actually follow the feedback.
 - The model is clearly better at criticising than at drawing. The Critic usually finds the right problem, but the Painter sometimes fixes one thing and breaks another, or repeats a fix that didn't work.
 - Good tools matter as much as good prompts. The biggest improvement in the whole project came from adding the eraser, not from changing the instructions.
-- If I continued this, I would:
-  - save the best-scoring version and let the Critic go back to it when things get worse
-  - draw each object on its own layer, so moving the lighthouse wouldn't need erasing and redrawing
-  - try to make the Critic less generous in the last rounds, for example by showing it an earlier round to compare with
